@@ -1,0 +1,256 @@
+package com.ohms.backend.service;
+
+import com.ohms.backend.model.Appointment;
+import com.ohms.backend.model.Bed;
+import com.ohms.backend.model.Doctor;
+import com.ohms.backend.model.Patient;
+import com.ohms.backend.model.PatientRecord;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.LinkedList;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicLong;
+import org.springframework.stereotype.Service;
+
+@Service
+public class HospitalStore {
+  private final Map<String, Patient> patientsById = new LinkedHashMap<>();
+  private final Map<String, Appointment> appointmentsById = new LinkedHashMap<>();
+  private final Map<String, List<PatientRecord>> recordsByPatientId = new HashMap<>();
+
+  private final List<String> diseases = List.of(
+      "Fever",
+      "Cold & Cough",
+      "Headache",
+      "Stomach Pain",
+      "Diabetes",
+      "Blood Pressure",
+      "Skin Allergy",
+      "Heart Pain",
+      "Fracture",
+      "Eye Problem",
+      "Breathing Problem",
+      "Depression",
+      "Child Illness");
+
+  private final List<Doctor> doctors = List.of(
+      new Doctor("D1", "Dr. Asha Verma", "General Physician", "9000000001", true),
+      new Doctor("D2", "Dr. Rohan Mehta", "ENT", "9000000002", true),
+      new Doctor("D3", "Dr. Neha Kapoor", "Neurology", "9000000003", true),
+      new Doctor("D4", "Dr. Imran Khan", "Gastroenterology", "9000000004", true),
+      new Doctor("D5", "Dr. Pooja Nair", "Endocrinology", "9000000005", true),
+      new Doctor("D6", "Dr. Karan Singh", "Cardiology", "9000000006", true),
+      new Doctor("D7", "Dr. Minal Joshi", "Dermatology", "9000000007", true),
+      new Doctor("D8", "Dr. Arun Sharma", "Orthopedics", "9000000008", true),
+      new Doctor("D9", "Dr. Sneha Reddy", "Pulmonology", "9000000009", true),
+      new Doctor("D10", "Dr. Vikram Patel", "Ophthalmology", "9000000010", true),
+      new Doctor("D11", "Dr. Priya Menon", "Psychiatry", "9000000011", true),
+      new Doctor("D12", "Dr. Rajesh Gupta", "Pediatrics", "9000000012", true));
+
+  private final List<Bed> beds = new ArrayList<>();
+
+  public static class EmergencyQueueItem {
+    private final long token;
+    private final String appointmentId;
+    private final String patientName;
+    private final String disease;
+    private final Instant createdAt;
+
+    public EmergencyQueueItem(long token, String appointmentId, String patientName, String disease, Instant createdAt) {
+      this.token = token;
+      this.appointmentId = appointmentId;
+      this.patientName = patientName;
+      this.disease = disease;
+      this.createdAt = createdAt;
+    }
+
+    public long getToken() {
+      return token;
+    }
+
+    public String getAppointmentId() {
+      return appointmentId;
+    }
+
+    public String getPatientName() {
+      return patientName;
+    }
+
+    public String getDisease() {
+      return disease;
+    }
+
+    public Instant getCreatedAt() {
+      return createdAt;
+    }
+  }
+
+  private final LinkedList<EmergencyQueueItem> emergencyQueue = new LinkedList<>();
+  private final AtomicLong emergencyTokenSeq = new AtomicLong(1000);
+
+  public HospitalStore() {
+    seedBeds();
+  }
+
+  private void seedBeds() {
+    if (!beds.isEmpty()) return;
+    String[] wards = new String[] {"General", "ICU", "Maternity", "Pediatrics"};
+    for (String ward : wards) {
+      for (int i = 1; i <= 8; i++) {
+        boolean empty = (i % 3 != 0);
+        beds.add(new Bed(ward, ward.substring(0, 1) + "-" + i, empty));
+      }
+    }
+  }
+
+  public List<String> getDiseases() {
+    return diseases;
+  }
+
+  public List<Doctor> getDoctors() {
+    return doctors;
+  }
+
+  public List<Bed> getBeds() {
+    return Collections.unmodifiableList(beds);
+  }
+
+  public Patient registerPatient(String fullName, String phone) {
+    String id = "P-" + UUID.randomUUID();
+    Patient p = new Patient(id, fullName, phone, Instant.now());
+    patientsById.put(id, p);
+    recordsByPatientId.putIfAbsent(id, new ArrayList<>());
+    return p;
+  }
+
+  public Optional<Patient> getPatient(String patientId) {
+    return Optional.ofNullable(patientsById.get(patientId));
+  }
+
+  // Keyword-to-specialization mapping for flexible disease matching
+  private static final String[][] DISEASE_KEYWORDS = {
+      {"cold", "ENT"}, {"cough", "ENT"}, {"throat", "ENT"}, {"ear", "ENT"}, {"sinus", "ENT"},
+      {"headache", "Neurology"}, {"migraine", "Neurology"}, {"brain", "Neurology"}, {"nerve", "Neurology"}, {"seizure", "Neurology"},
+      {"stomach", "Gastroenterology"}, {"abdomen", "Gastroenterology"}, {"digestion", "Gastroenterology"}, {"vomit", "Gastroenterology"}, {"diarrhea", "Gastroenterology"}, {"gastric", "Gastroenterology"},
+      {"diabetes", "Endocrinology"}, {"thyroid", "Endocrinology"}, {"sugar", "Endocrinology"}, {"hormone", "Endocrinology"},
+      {"heart", "Cardiology"}, {"chest", "Cardiology"}, {"cardiac", "Cardiology"}, {"blood pressure", "Cardiology"},
+      {"skin", "Dermatology"}, {"rash", "Dermatology"}, {"allergy", "Dermatology"}, {"acne", "Dermatology"}, {"eczema", "Dermatology"},
+      {"fracture", "Orthopedics"}, {"bone", "Orthopedics"}, {"joint", "Orthopedics"}, {"sprain", "Orthopedics"}, {"back pain", "Orthopedics"}, {"knee", "Orthopedics"},
+      {"breathing", "Pulmonology"}, {"lung", "Pulmonology"}, {"asthma", "Pulmonology"}, {"pneumonia", "Pulmonology"}, {"respiratory", "Pulmonology"},
+      {"eye", "Ophthalmology"}, {"vision", "Ophthalmology"}, {"cataract", "Ophthalmology"},
+      {"depression", "Psychiatry"}, {"anxiety", "Psychiatry"}, {"stress", "Psychiatry"}, {"mental", "Psychiatry"}, {"insomnia", "Psychiatry"},
+      {"child", "Pediatrics"}, {"infant", "Pediatrics"}, {"baby", "Pediatrics"}, {"pediatric", "Pediatrics"},
+      {"fever", "General Physician"}, {"flu", "General Physician"}, {"weakness", "General Physician"}, {"fatigue", "General Physician"},
+  };
+
+  public Doctor assignDoctor(String disease) {
+    String lower = disease.toLowerCase().trim();
+
+    // Keyword-based matching (case-insensitive)
+    for (String[] entry : DISEASE_KEYWORDS) {
+      if (lower.contains(entry[0])) {
+        for (Doctor d : doctors) {
+          if (d.getSpecialization().equals(entry[1])) return d;
+        }
+      }
+    }
+
+    // Fallback: unknown disease -> General Physician
+    for (Doctor d : doctors) {
+      if (d.getSpecialization().equals("General Physician")) return d;
+    }
+    return doctors.get(0);
+  }
+
+  public Doctor getFallbackDoctor(Doctor original) {
+    if (original.isAvailable()) return null;
+    for (Doctor d : doctors) {
+      if (d.isAvailable() && !d.getId().equals(original.getId())) {
+        return d;
+      }
+    }
+    return null;
+  }
+
+  public static class AppointmentResult {
+    private final Appointment appointment;
+    private final Long emergencyToken;
+    private final Doctor fallbackDoctor;
+
+    public AppointmentResult(Appointment appointment, Long emergencyToken, Doctor fallbackDoctor) {
+      this.appointment = appointment;
+      this.emergencyToken = emergencyToken;
+      this.fallbackDoctor = fallbackDoctor;
+    }
+
+    public Appointment getAppointment() {
+      return appointment;
+    }
+
+    public Long getEmergencyToken() {
+      return emergencyToken;
+    }
+
+    public Doctor getFallbackDoctor() {
+      return fallbackDoctor;
+    }
+  }
+
+  public AppointmentResult createAppointment(
+      String patientId,
+      String patientName,
+      int age,
+      String disease,
+      boolean emergency) {
+
+    Doctor doctor = assignDoctor(disease);
+    Doctor fallbackDoctor = getFallbackDoctor(doctor);
+    String id = "A-" + UUID.randomUUID();
+    Appointment appt = new Appointment(id, patientId, patientName, age, disease, emergency, doctor, Instant.now());
+    appointmentsById.put(id, appt);
+
+    Long token = null;
+    if (emergency) {
+      token = emergencyTokenSeq.incrementAndGet();
+      emergencyQueue.add(new EmergencyQueueItem(token, id, patientName, disease, appt.getCreatedAt()));
+    }
+
+    // Save appointment in the patient record
+    List<PatientRecord> list = recordsByPatientId.computeIfAbsent(patientId, k -> new ArrayList<>());
+    String summary = "Appointment booked for " + disease + " (Emergency: " + emergency + ")";
+    list.add(new PatientRecord("R-" + UUID.randomUUID(), patientId, Instant.now(), summary));
+
+    return new AppointmentResult(appt, token, fallbackDoctor);
+  }
+
+  public List<Appointment> getAllAppointments() {
+    return new ArrayList<>(appointmentsById.values());
+  }
+
+  public List<EmergencyQueueItem> getEmergencyQueue() {
+    return Collections.unmodifiableList(emergencyQueue);
+  }
+
+  public List<PatientRecord> getRecords(String patientId) {
+    return recordsByPatientId.getOrDefault(patientId, List.of());
+  }
+
+  public void generateRecordsIfDue() {
+    Instant now = Instant.now();
+    for (Patient p : patientsById.values()) {
+      List<PatientRecord> list = recordsByPatientId.computeIfAbsent(p.getId(), k -> new ArrayList<>());
+      Instant last = list.isEmpty() ? null : list.get(list.size() - 1).getCreatedAt();
+      if (last == null || Duration.between(last, now).toHours() >= 24) {
+        String summary = "24h update for " + p.getFullName() + " (" + p.getPhone() + ")";
+        list.add(new PatientRecord("R-" + UUID.randomUUID(), p.getId(), now, summary));
+      }
+    }
+  }
+}

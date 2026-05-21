@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Online Hospital Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container">
+        <a class="brand hover-pop" href="#home" aria-label="MediCare HMS">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 13.2C8.2 12.8 9.6 7 12 7C14.4 7 15.8 18 20 17.6" stroke="white" stroke-width="2" stroke-linecap="round" />
+              <path d="M12 3v18" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.35" />
+            </svg>
+          </span>
+          <span class="brand-text">MediCare</span>
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a class="nav-link hover-pop" href="#home">Home</a>
+          <a class="nav-link hover-pop" href="#section-appointments">Appointments</a>
+          <a class="nav-link hover-pop" href="#section-doctors">Doctors</a>
+          <a class="nav-link hover-pop" href="#section-patients">Patients</a>
+          <a class="nav-link hover-pop" href="#footer-contact">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+          <button class="btn btn-ghost hover-pop" type="button" id="themeToggle" aria-label="Toggle theme">
+            🌙 Dark
+          </button>
+          
+          <button class="icon-btn hover-pop" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+            <span class="icon-btn-line"></span>
+            <span class="icon-btn-line"></span>
+            <span class="icon-btn-line"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+        <a class="mobile-link hover-pop" href="#home">Home</a>
+        <a class="mobile-link hover-pop" href="#section-appointments">Appointments</a>
+        <a class="mobile-link hover-pop" href="#section-doctors">Doctors</a>
+        <a class="mobile-link hover-pop" href="#section-patients">Patients</a>
+        <a class="mobile-link hover-pop" href="#footer-contact">Contact</a>
+      </div>
+    </header>
+
+    <main id="home">
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span class="hover-pop inline-pop" data-tooltip="Hospital Portal">Online Hospital</span>
+              <span class="accent hover-pop inline-pop" data-tooltip="Management Dashboard">Management System</span>
+            </h1>
+            <p class="hero-subtitle">
+              <span class="hover-pop inline-pop" data-tooltip="Appointments">Manage appointments</span>,
+              <span class="hover-pop inline-pop" data-tooltip="Patient Data">patient records</span>,
+              <span class="hover-pop inline-pop" data-tooltip="Doctor Schedules">doctor schedules</span>, and
+              <span class="hover-pop inline-pop" data-tooltip="Billing">billing</span>
+              — all in one seamless platform.
+            </p>
+
+            <div class="hero-cta">
+              <a class="btn btn-primary hover-pop" href="#section-appointments" data-tooltip="Quick booking">Book Appointment</a>
+              <button class="btn btn-ghost hover-pop" type="button" id="goLiveBtn" data-tooltip="Login">Go Live From Here</button>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="glass-card hover-pop" data-tooltip="Smart Hospital Panel">
+              <div class="glass-top">
+                <div class="pill hover-pop" data-tooltip="Live">24/7</div>
+                <div class="pill soft hover-pop" data-tooltip="Secure">Secure</div>
+              </div>
+              <div class="glass-mid">
+                <div class="mini-line"></div>
+                <div class="mini-line short"></div>
+                <div class="mini-line"></div>
+              </div>
+              <div class="glass-bottom">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+              </div>
+            </div>
+            <div class="floating-badge hover-pop" data-tooltip="Doctor availability & specialization">
+              View doctor availability & specialization
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Highlights">
+        <div class="container stats-grid">
+          <div class="stat hover-pop" data-tooltip="Doctors">
+            <div class="stat-value">500+</div>
+            <div class="stat-label">Doctors</div>
+          </div>
+          <div class="stat hover-pop" data-tooltip="Patients">
+            <div class="stat-value">10K+</div>
+            <div class="stat-label">Patients</div>
+          </div>
+          <div class="stat hover-pop" data-tooltip="Departments">
+            <div class="stat-value">50+</div>
+            <div class="stat-label">Departments</div>
+          </div>
+          <div class="stat hover-pop" data-tooltip="Support">
+            <div class="stat-value">24/7</div>
+            <div class="stat-label">Support</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="services" id="services">
+        <div class="container">
+          <div class="section-head">
+            <h2 class="section-title hover-pop" data-tooltip="Core Modules">Our Services</h2>
+            <p class="section-subtitle">Everything you need to run a modern hospital</p>
+          </div>
+
+          <div class="cards-grid">
+            <a class="card hover-pop" href="#section-appointments" data-tooltip="Book & manage patient appointments easily">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7 3v3" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M17 3v3" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M4 9h16" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M6 6h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2Z" stroke="#0ea5e9" stroke-width="2" />
+                </svg>
+              </div>
+              <div class="card-title">Appointments</div>
+              <div class="card-desc">Book & manage patient appointments easily</div>
+            </a>
+
+            <a class="card hover-pop" href="#section-patients" data-tooltip="Secure digital health records">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 21h8" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M12 17v4" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M9 3h6a2 2 0 0 1 2 2v10a4 4 0 0 1-4 4h-2a4 4 0 0 1-4-4V5a2 2 0 0 1 2-2Z" stroke="#0ea5e9" stroke-width="2" />
+                  <path d="M10 7h4" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M10 11h4" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="card-title">Patient Records</div>
+              <div class="card-desc">Secure digital health records</div>
+            </a>
+
+            <a class="card hover-pop" href="#section-doctors" data-tooltip="Manage doctor profiles & schedules">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M9 11a3 3 0 1 1 6 0v1a3 3 0 1 1-6 0v-1Z" stroke="#0ea5e9" stroke-width="2" />
+                  <path d="M4 21a6 6 0 0 1 16 0" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M19 8h-2" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M18 7v2" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="card-title">Doctor Portal</div>
+              <div class="card-desc">Manage doctor profiles & schedules</div>
+            </a>
+
+            <a class="card hover-pop" href="#wards" data-tooltip="Track bed availability in real-time">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M3 11h18" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M5 11v8" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M19 11v8" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M6 7h6a3 3 0 0 1 3 3v1H3v-1a3 3 0 0 1 3-3Z" stroke="#0ea5e9" stroke-width="2" />
+                </svg>
+              </div>
+              <div class="card-title">Ward Management</div>
+              <div class="card-desc">Track bed availability in real-time</div>
+            </a>
+
+            <a class="card hover-pop" href="#reports" data-tooltip="Generate medical & admin reports">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7 12v6" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M12 9v9" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M17 6v12" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M4 20h16" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="card-title">Reports</div>
+              <div class="card-desc">Generate medical & admin reports</div>
+            </a>
+
+            <a class="card hover-pop" href="#billing" data-tooltip="Automated invoicing">
+              <div class="card-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M7 4h10a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2-3-2V6a2 2 0 0 1 2-2Z" stroke="#0ea5e9" stroke-width="2" />
+                  <path d="M9 8h6" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                  <path d="M9 12h6" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" />
+                </svg>
+              </div>
+              <div class="card-title">Billing</div>
+              <div class="card-desc">Automated invoicing</div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="anchors" aria-label="Quick navigation">
+        <div class="container anchors-grid">
+          <div class="anchor-box hover-pop" id="anchors-appointments" data-tooltip="Appointments module">
+            <div class="anchor-title">Appointments</div>
+            <div class="anchor-desc">Book an appointment, select disease, and get doctor assignment.</div>
+          </div>
+          <div class="anchor-box hover-pop" id="anchors-doctors" data-tooltip="Doctors module">
+            <div class="anchor-title">Doctors</div>
+            <div class="anchor-desc">Auto-assign doctors based on disease and show mobile number.</div>
+          </div>
+          <div class="anchor-box hover-pop" id="anchors-patients" data-tooltip="Patients module">
+            <div class="anchor-title">Patients</div>
+            <div class="anchor-desc">Patient records are generated every 24 hours.</div>
+          </div>
+          <div class="anchor-box hover-pop" id="anchors-contact" data-tooltip="Contact module">
+            <div class="anchor-title">Contact</div>
+            <div class="anchor-desc">Add hospital phone, email, and location here.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="module" id="section-appointments" aria-label="Appointment Booking">
+        <div class="container">
+          <div class="module-head">
+            <h2 class="module-title hover-pop" data-tooltip="Appointment">Book Appointment</h2>
+            <p class="module-subtitle">Emergency cases are handled in FIFO queue order.</p>
+          </div>
+
+          <div class="module-grid">
+            <div class="panel hover-pop" data-tooltip="Fill appointment details">
+              <form class="form" id="appointmentForm">
+                <label class="field">
+                  <span class="field-label hover-pop inline-pop" data-tooltip="Patient full name">Patient Name</span>
+                  <input class="input hover-pop" id="patientName" name="patientName" type="text" placeholder="e.g. Ananya Gupta" required />
+                </label>
+
+                <label class="field">
+                  <span class="field-label hover-pop inline-pop" data-tooltip="Patient age">Age</span>
+                  <input class="input hover-pop" id="age" name="age" type="number" min="0" max="120" placeholder="e.g. 22" required />
+                </label>
+
+
+                <label class="field">
+                  <span class="field-label hover-pop inline-pop" data-tooltip="Patient's disease">Disease</span>
+                  <input class="input hover-pop" type="text" id="disease" name="disease" placeholder="e.g. Fever, Headache, Heart Pain" required />
+                </label>
+
+                <label class="field checkbox">
+                  <input class="check hover-pop" id="isEmergency" name="isEmergency" type="checkbox" />
+                  <span class="field-label hover-pop inline-pop" data-tooltip="Emergency goes into FIFO queue">Emergency (FIFO)</span>
+                </label>
+
+                <div class="form-actions">
+                  <button class="btn btn-primary hover-pop" type="submit" data-tooltip="Submit">Submit Appointment</button>
+                  <button class="btn btn-ghost hover-pop" type="reset" data-tooltip="Clear form">Reset</button>
+                </div>
+
+                <div class="form-note" id="appointmentMsg" aria-live="polite"></div>
+              </form>
+            </div>
+
+            <div class="panel hover-pop" data-tooltip="Doctor assignment & queue">
+              <div class="panel-title hover-pop inline-pop" data-tooltip="Assigned doctor">Assigned Doctor</div>
+              <div class="kv">
+                <div class="kv-row">
+                  <div class="kv-key">Name</div>
+                  <div class="kv-val" id="assignedDoctorName">—</div>
+                </div>
+                <div class="kv-row">
+                  <div class="kv-key">Mobile</div>
+                  <div class="kv-val" id="assignedDoctorPhone">—</div>
+                </div>
+                <div class="kv-row">
+                  <div class="kv-key">Specialization</div>
+                  <div class="kv-val" id="assignedDoctorSpec">—</div>
+                </div>
+                <div class="kv-row">
+                  <div class="kv-key">Disease</div>
+                  <div class="kv-val" id="assignedDisease">—</div>
+                </div>
+              </div>
+
+              <div class="divider"></div>
+
+              <div class="panel-title hover-pop inline-pop" data-tooltip="Emergency FIFO">Emergency Queue (FIFO)</div>
+              <div class="queue" id="queueBox">Loading...</div>
+              <div class="panel-actions">
+                <button class="btn btn-ghost hover-pop" type="button" id="refreshQueue" data-tooltip="Refresh">Refresh</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="module" id="section-doctors" aria-label="Doctors Directory">
+        <div class="container">
+          <div class="module-head">
+            <h2 class="module-title hover-pop" data-tooltip="Doctors">Doctors Directory</h2>
+            <p class="module-subtitle">List of all currently presented doctors in the hospital, their specialization, and contact.</p>
+          </div>
+          <div class="panel hover-pop" data-tooltip="Doctors list">
+            <div class="table-wrap">
+              <table class="table" aria-label="Doctors directory">
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Specialization</th>
+                    <th>Contact Number</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="doctorsTbody">
+                  <tr><td colspan="4">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="module" id="wards" aria-label="Bed & Ward Report">
+        <div class="container">
+          <div class="module-head">
+            <h2 class="module-title hover-pop" data-tooltip="Beds">Bed / Ward Report</h2>
+            <p class="module-subtitle">See which beds are empty and in which ward.</p>
+          </div>
+
+          <div class="panel hover-pop" data-tooltip="Bed availability">
+            <div class="panel-actions right">
+              <button class="btn btn-ghost hover-pop" type="button" id="refreshBeds" data-tooltip="Refresh beds">Refresh</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table" aria-label="Bed report">
+                <thead>
+                  <tr>
+                    <th>Ward</th>
+                    <th>Bed</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="bedsTbody">
+                  <tr><td colspan="3">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="module" id="section-patients" aria-label="Patient Records">
+        <div class="container">
+          <div class="module-head">
+            <h2 class="module-title hover-pop" data-tooltip="Records">Patient Records (24h)</h2>
+            <p class="module-subtitle">Records are generated automatically every 24 hours for registered patients.</p>
+          </div>
+
+          <div class="panel hover-pop" data-tooltip="Records list">
+            <div class="panel-actions right">
+              <button class="btn btn-ghost hover-pop" type="button" id="refreshRecords" data-tooltip="Refresh">Refresh</button>
+            </div>
+            <div class="records" id="recordsBox">Loading...</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer" id="footer-contact">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo hover-pop" data-tooltip="MediCare HMS">
+            <span class="footer-mark" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M4 13.2C8.2 12.8 9.6 7 12 7C14.4 7 15.8 18 20 17.6" stroke="white" stroke-width="2" stroke-linecap="round" />
+                <path d="M12 3v18" stroke="white" stroke-width="2" stroke-linecap="round" opacity="0.35" />
+              </svg>
+            </span>
+            <span class="footer-name">MediCare HMS</span>
+          </div>
+        </div>
+
+        <div class="footer-links">
+          <a class="footer-link hover-pop" href="#" data-tooltip="Policy">Privacy Policy</a>
+          <a class="footer-link hover-pop" href="#" data-tooltip="Terms">Terms of Service</a>
+          <a class="footer-link hover-pop" href="#" data-tooltip="Support">Help Center</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Login/Registration Modal -->
+    <div class="modal" id="loginModal" aria-hidden="true">
+      <div class="modal-card">
+        <div class="modal-head">
+          <h2 class="modal-title">Welcome</h2>
+          <p class="modal-subtitle">Please register or login to access the system.</p>
+        </div>
+        <form class="form" id="registerForm">
+          <label class="field">
+            <span class="field-label">Full Name</span>
+            <input class="input" id="fullName" name="fullName" type="text" placeholder="e.g. John Doe" required />
+          </label>
+          <label class="field">
+            <span class="field-label">Mobile Number</span>
+            <input class="input" id="phone" name="phone" type="text" placeholder="e.g. 9876543210" required />
+          </label>
+          <div class="form-actions" style="margin-top: 16px;">
+            <button class="btn btn-primary" type="submit" style="width: 100%;">Continue to Dashboard</button>
+          </div>
+          <div class="form-note" id="registerMsg" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-top-btn" id="scrollTopBtn" aria-label="Scroll to top" title="Back to top">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 19V5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M5 12l7-7 7 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
+    <script src="app.js"></script>
+  </body>
+</html>

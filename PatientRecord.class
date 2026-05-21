@@ -1,0 +1,18 @@
+package com.ohms.backend.service;
+
+import org.springframework.scheduling.annotation.Scheduled;
+import org.springframework.stereotype.Component;
+
+@Component
+public class RecordScheduler {
+  private final HospitalStore store;
+
+  public RecordScheduler(HospitalStore store) {
+    this.store = store;
+  }
+
+  @Scheduled(fixedRate = 86_400_000)
+  public void generateDailyRecords() {
+    store.generateRecordsIfDue();
+  }
+}

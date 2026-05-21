@@ -1,0 +1,33 @@
+package com.ohms.backend.model;
+
+import java.time.Instant;
+
+public class PatientRecord {
+  private final String id;
+  private final String patientId;
+  private final Instant createdAt;
+  private final String summary;
+
+  public PatientRecord(String id, String patientId, Instant createdAt, String summary) {
+    this.id = id;
+    this.patientId = patientId;
+    this.createdAt = createdAt;
+    this.summary = summary;
+  }
+
+  public String getId() {
+    return id;
+  }
+
+  public String getPatientId() {
+    return patientId;
+  }
+
+  public Instant getCreatedAt() {
+    return createdAt;
+  }
+
+  public String getSummary() {
+    return summary;
+  }
+}

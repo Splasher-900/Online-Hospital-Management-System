@@ -1,0 +1,65 @@
+package com.ohms.backend.model;
+
+import java.time.Instant;
+
+public class Appointment {
+  private final String id;
+  private final String patientId;
+  private final String patientName;
+  private final int age;
+  private final String disease;
+  private final boolean emergency;
+  private final Doctor doctor;
+  private final Instant createdAt;
+
+  public Appointment(
+      String id,
+      String patientId,
+      String patientName,
+      int age,
+      String disease,
+      boolean emergency,
+      Doctor doctor,
+      Instant createdAt) {
+    this.id = id;
+    this.patientId = patientId;
+    this.patientName = patientName;
+    this.age = age;
+    this.disease = disease;
+    this.emergency = emergency;
+    this.doctor = doctor;
+    this.createdAt = createdAt;
+  }
+
+  public String getId() {
+    return id;
+  }
+
+  public String getPatientId() {
+    return patientId;
+  }
+
+  public String getPatientName() {
+    return patientName;
+  }
+
+  public int getAge() {
+    return age;
+  }
+
+  public String getDisease() {
+    return disease;
+  }
+
+  public boolean isEmergency() {
+    return emergency;
+  }
+
+  public Doctor getDoctor() {
+    return doctor;
+  }
+
+  public Instant getCreatedAt() {
+    return createdAt;
+  }
+}

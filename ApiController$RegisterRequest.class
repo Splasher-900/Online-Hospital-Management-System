@@ -1,0 +1,29 @@
+package com.ohms.backend.model;
+
+public class Bed {
+  private final String ward;
+  private final String bedNumber;
+  private boolean empty;
+
+  public Bed(String ward, String bedNumber, boolean empty) {
+    this.ward = ward;
+    this.bedNumber = bedNumber;
+    this.empty = empty;
+  }
+
+  public String getWard() {
+    return ward;
+  }
+
+  public String getBedNumber() {
+    return bedNumber;
+  }
+
+  public boolean isEmpty() {
+    return empty;
+  }
+
+  public void setEmpty(boolean empty) {
+    this.empty = empty;
+  }
+}
